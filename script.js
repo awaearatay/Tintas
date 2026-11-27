@@ -15,7 +15,12 @@ menuButton.addEventListener('click', () => {
 });
 
 const carousel = document.querySelector('.product-carousel');
-if (carousel) {
+// No PC os produtos aparecem todos lado a lado (desktop.css); o carrossel roda só no celular.
+const pcScreen = matchMedia('(min-width: 768px)');
+let carouselStarted = false;
+function startCarousel() {
+  if (carouselStarted || !carousel || pcScreen.matches) return;
+  carouselStarted = true;
   const track = carousel.querySelector('.product-track');
   const slides = [...track.querySelectorAll('.product-slide')];
   const dots = carousel.querySelector('.product-dots');
@@ -98,3 +103,5 @@ if (carousel) {
   paint(false);
   schedule();
 }
+startCarousel();
+pcScreen.addEventListener('change', () => { if (carouselStarted && pcScreen.matches) location.reload(); else startCarousel(); });

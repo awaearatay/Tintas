@@ -1,0 +1,243 @@
+/* =========================================================
+   Top Cores — versão PC (tela cheia)
+   Carregado só em telas com 1024px ou mais (ver <link media>).
+   No celular nada muda: continua valendo apenas o style.css.
+   ========================================================= */
+
+:root{
+  --gutter:clamp(28px,3.5vw,64px);
+  --side:clamp(260px,30vw,520px);
+}
+
+body{background:#e8ecef}
+.site{overflow:clip}
+.site{max-width:none;width:100%}
+
+/* ---------- Cabeçalho ---------- */
+.header{height:104px;padding:0 var(--gutter)}
+.header .logo{max-width:none}
+.logo .brand-image{width:320px}
+.head-contact{font-size:15px;gap:14px;padding:12px 22px;border:1px solid #ffffff38;border-radius:40px;transition:background .2s}
+.head-contact:hover{background:#ffffff14}
+.head-contact>span:first-child{font-size:30px}
+.head-contact small{font-size:15px;margin-top:4px}
+
+/* ---------- Menu ---------- */
+.nav{min-height:58px;padding:0 var(--gutter);position:sticky;top:0;z-index:20;box-shadow:0 3px 12px #2a004218}
+.menu-button{display:none}
+.nav-links,.nav-links.closed{display:flex;justify-content:center;gap:clamp(32px,5vw,80px)}
+.nav a{font-size:15px;letter-spacing:.06em;padding:8px 0;border-bottom:3px solid transparent;transition:border-color .2s}
+.nav a:hover{border-bottom-color:#37005b}
+
+/* ---------- Grade da página ---------- */
+main{
+  display:grid;
+  grid-template-columns:var(--side) minmax(0,1fr) var(--side);
+  grid-template-areas:
+    "hero hero hero"
+    "features features features"
+    "art show show"
+    "cats cats cats"
+    "logo logo logo"
+    "spot spot kids"
+    "colors colors colors"
+    "brands brands brands"
+    "about about about";
+}
+.hero{grid-area:hero}
+.features{grid-area:features}
+.art-top{grid-area:art}
+.product-showcase{grid-area:show}
+.categories{grid-area:cats}
+#logo-tinta-liquida{grid-area:logo}
+.art-kids{grid-area:kids}
+.spotlight{grid-area:spot}
+.colors{grid-area:colors}
+.brands{grid-area:brands}
+.about{grid-area:about}
+
+/* ---------- Banner principal ---------- */
+.hero{height:clamp(520px,calc(100vh - 162px),760px);background-position:right center}
+.hero:before{background:linear-gradient(90deg,#350052 0%,#350052e6 32%,#35005266 58%,transparent 80%)}
+.hero-content{max-width:none;padding:0 var(--gutter);height:100%;display:flex;flex-direction:column;justify-content:center}
+.eyebrow,.section small{font-size:14px}
+.hero h1{font-size:clamp(56px,5.6vw,92px);letter-spacing:-3px;margin:18px 0 22px;max-width:760px}
+.hero p:not(.eyebrow){font-size:21px;max-width:480px}
+.hero-buttons{gap:16px;margin-top:34px}
+.button{font-size:15px;padding:18px 30px;border-radius:40px}
+
+/* ---------- Faixa de vantagens ---------- */
+.features{width:calc(100% - 2 * var(--gutter));margin:-64px auto 0;padding:30px 10px;border-radius:16px}
+.features div{padding:0 16px}
+.features span{width:52px;height:52px;font-size:24px;margin-bottom:12px}
+.features strong{font-size:16px;letter-spacing:.04em}
+.features small{font-size:14px;margin-top:6px}
+
+/* ---------- Arte + produtos em destaque ---------- */
+.art-top{margin-top:72px;align-self:start}
+.product-showcase{margin-top:72px;padding:56px clamp(40px,4vw,80px);display:flex;flex-direction:column;justify-content:center;padding-right:var(--gutter)}
+.product-showcase-head{margin-bottom:28px}
+.product-showcase-head small,.product-info small{font-size:13px}
+.product-showcase h2{font-size:clamp(34px,3vw,48px)}
+.product-count{font-size:18px}
+.product-window{border-radius:22px}
+.product-slide{grid-template-columns:48% 52%}
+.product-photo{min-height:clamp(380px,34vw,560px)}
+.product-info{padding:clamp(28px,3vw,56px);gap:14px}
+.product-info h3{font-size:clamp(26px,2.4vw,38px)}
+.product-info strong{font-size:clamp(34px,3vw,48px)}
+.product-info span{font-size:15px}
+.product-info a{font-size:16px;padding:15px 26px;border-radius:30px;margin-top:8px}
+.product-controls{margin-top:24px;gap:20px}
+.product-prev,.product-next{width:52px;height:52px;font-size:24px}
+.product-dots{gap:12px}
+.product-dots button{width:14px;height:14px}
+.product-pause{font-size:15px}
+
+/* ---------- Seções em geral ---------- */
+.section{padding:88px var(--gutter)}
+.section h2,.spotlight h2{font-size:clamp(36px,3.4vw,54px);letter-spacing:-1.2px}
+.section-head{margin-bottom:36px}
+.section-head a{font-size:15px;padding:12px 22px;border:2px solid #37005b;border-radius:30px}
+
+/* ---------- Categorias ---------- */
+.grid{gap:20px}
+.cat{height:clamp(150px,13vw,200px);padding:24px;border-radius:16px}
+.cat span{font-size:36px}
+.categories .cat strong{font-size:clamp(18px,1.5vw,24px);line-height:1.15}
+.cat i{font-size:clamp(56px,5vw,80px);right:16px;top:22px}
+.cat:hover{transform:translateY(-6px);box-shadow:0 14px 28px #2a004230}
+
+/* ---------- Logo animado ---------- */
+#logo-tinta-liquida{background:#e8ecef;padding:24px 0 40px}
+.liquid-logo{width:min(1100px,calc(100% - 2 * var(--gutter)));margin:0 auto}
+
+/* ---------- Destaque + arte do menino ---------- */
+.spotlight{min-height:0;align-items:center}
+.spot-text{max-width:56%;padding:72px 0 72px var(--gutter)}
+.ribbon{font-size:15px;padding:8px 16px}
+.spotlight h2{font-size:clamp(44px,4.4vw,72px);margin:24px 0 18px}
+.spotlight p{font-size:20px;max-width:440px}
+.spotlight .button{margin-top:22px}
+.spot-art{right:6%;top:50%;width:34%;height:auto;aspect-ratio:600 / 1065;transform:translateY(-50%) rotate(6deg)}
+.spot-art img{border-width:12px}
+
+/* ---------- Encontre sua cor ---------- */
+.colors{grid-template-columns:1fr 1fr;gap:80px}
+.colors p{font-size:19px;max-width:520px}
+.swatches{gap:16px;margin-top:30px}
+.swatches button{width:56px;height:56px;border-width:4px;transition:transform .2s}
+.swatches button:hover{transform:scale(1.1)}
+.color-label{font-size:16px!important;margin:22px 0 26px}
+.dark-outline{padding:16px 26px}
+.color-preview{width:min(420px,100%);height:auto;aspect-ratio:1;justify-self:center}
+.paint-brush{border-width:18px;font-size:64px}
+
+/* ---------- Marcas ---------- */
+.brands>div{gap:24px;margin:44px auto}
+.brands strong{font-size:22px;padding:26px 44px;border-radius:12px;min-width:220px;letter-spacing:.04em}
+.brands p{font-size:16px}
+
+/* ---------- Conte com a Top Cores ---------- */
+.about{grid-template-columns:1fr 1fr;gap:80px}
+.team-frame{height:clamp(380px,34vw,540px);border-radius:18px}
+.about p{font-size:19px;max-width:520px}
+.about h2{font-size:clamp(36px,3.4vw,54px)}
+.about .button{padding:18px 30px;margin-top:10px}
+
+/* ---------- Rodapé ---------- */
+footer{padding:64px var(--gutter) 28px;display:grid;grid-template-columns:auto 1fr;align-items:start;column-gap:80px}
+footer .logo .brand-image{width:300px}
+.footer-grid{margin-top:0;gap:60px;justify-self:end}
+footer h3{font-size:14px;margin-bottom:12px;letter-spacing:.06em}
+footer p,footer a{font-size:17px}
+.footer-bottom{grid-column:1 / -1;margin-top:48px;padding-top:20px;font-size:14px}
+.footer-bottom a{font-size:14px}
+
+/* A arte do menino já aparece ao lado: no PC o destaque fica só com o texto. */
+.spot-art{display:none}
+.spotlight{justify-content:center}
+.spot-text{max-width:640px;padding:72px 48px;text-align:left}
+section[id],footer[id]{scroll-margin-top:58px}
+
+/* Tela a tela: tudo ocupa a largura total do monitor. */
+.liquid-logo{width:100%}
+#logo-tinta-liquida{padding:0}
+.brands>div{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+.colors p,.about p,.hero p:not(.eyebrow){max-width:none}
+@media(max-width:1100px){
+  .footer-grid{gap:32px}
+  footer .logo .brand-image{width:220px}
+  .logo .brand-image{width:240px}
+  .spot-text{padding:48px 32px}
+  .brands strong{min-width:0;padding:20px 12px;font-size:17px}
+  .product-slide{grid-template-columns:1fr}
+  .product-photo{min-height:300px}
+}
+
+/* ---------- Produtos em destaque no PC: 4 cartões lado a lado ---------- */
+.product-showcase{padding:56px var(--gutter) 56px clamp(32px,3vw,64px);justify-content:center}
+.product-showcase-head{margin-bottom:24px}
+.product-count,.product-controls{display:none}
+.product-window{overflow:visible;border:0;border-radius:0}
+.product-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;transform:none!important;transition:none!important}
+.product-slide{display:flex;flex-direction:column;background:#f8f5fa;border:1px solid #e4ddea;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.product-slide:hover{transform:translateY(-5px);box-shadow:0 14px 28px #2a004222}
+.product-photo{min-height:0;aspect-ratio:4 / 5;width:100%}
+.product-ferrugem{background-size:cover;background-position:center 75%}
+.product-grafeno{background-size:cover;background-position:center 70%}
+.product-piscinas{background-size:cover;background-position:center 80%}
+.product-lousa{background-image:url('assets/suvinil-lousa-card.jpg');background-size:cover;background-position:center}
+.product-info{flex:1;padding:18px 18px 22px;gap:8px;justify-content:flex-start}
+.product-info small{font-size:11px}
+.product-info h3{font-size:clamp(17px,1.4vw,22px);min-height:2.3em}
+.product-info strong{font-size:clamp(22px,1.8vw,28px)}
+.product-info span{font-size:13px}
+.product-info a{font-size:14px;padding:11px 18px;margin-top:auto}
+@media(max-width:1180px){
+  .product-track{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .product-photo{aspect-ratio:1}
+}
+/* Arte da moça acompanha a rolagem ao lado dos produtos. */
+.art-top{position:sticky;top:58px}
+
+/* =========================================================
+   Reorganização v4: sem espaços vazios.
+   - Produtos ocupam a largura toda (4 cartões numa linha).
+   - As duas artes (moça e menino) ficam nas pontas, com o
+     destaque rosa no meio: as três colunas têm a mesma altura.
+   ========================================================= */
+main{
+  grid-template-areas:
+    "hero hero hero"
+    "features features features"
+    "show show show"
+    "cats cats cats"
+    "logo logo logo"
+    "art spot kids"
+    "colors colors colors"
+    "brands brands brands"
+    "about about about";
+}
+.art-top{position:relative;top:auto;margin-top:0;align-self:start}
+.product-showcase{margin-top:0;padding:72px var(--gutter) 40px}
+.product-track,
+.product-track{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(12px,1.4vw,24px)}
+.product-photo{aspect-ratio:4 / 5!important}
+.product-info{padding:clamp(12px,1.2vw,20px)}
+.product-info h3{font-size:clamp(15px,1.4vw,22px)}
+.product-info strong{font-size:clamp(20px,1.8vw,28px)}
+.product-info a{align-self:stretch;text-align:center;font-size:clamp(12px,1vw,15px);padding:11px 8px;white-space:normal}
+.categories{padding-top:48px}
+
+.spotlight{justify-content:center;align-items:center}
+.spot-text{max-width:none;width:100%;padding:clamp(24px,3vw,64px)}
+.spotlight h2{font-size:clamp(30px,3.6vw,64px);margin:18px 0 14px}
+.spotlight p{font-size:clamp(15px,1.3vw,20px)}
+.ribbon{font-size:clamp(11px,1vw,15px)}
+.spotlight .button{white-space:normal;text-align:center}
+/* Preços e botões alinhados na mesma altura em todos os cartões. */
+.product-info small{min-height:2.5em;display:flex;align-items:flex-end}
+.product-info h3{min-height:2.4em}
+.spotlight .button{padding:14px 24px;font-size:clamp(13px,1vw,15px);white-space:nowrap}
+.footer-credit{grid-column:1 / -1;font-size:14px!important;margin-top:14px}
