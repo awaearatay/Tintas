@@ -252,3 +252,10 @@ main{
 .product-info a{align-self:flex-start;font-size:clamp(13px,1vw,15px);padding:12px 18px;margin-top:6px;white-space:nowrap}
 .product-controls{margin-top:14px}
 @media(max-width:999px){.product-info a{white-space:normal;text-align:center;padding:10px 14px;font-size:12px}}
+
+.social a{width:42px;height:42px}
+.header .social-top{margin-right:18px}
+.social-float{right:16px}
+.social-float a{width:52px;height:52px}
+.social-foot a{width:46px;height:46px}
+.play-badge{width:76px;height:76px;font-size:30px}
