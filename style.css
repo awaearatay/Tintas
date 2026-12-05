@@ -120,3 +120,6 @@
 
 /* Nova arte do topo já vem sem o título para trocar pela logo. */
 .art-top .art-brand-mask{display:none}
+
+/* Nova arte do destaque já traz a logo. */
+.art-kids .art-brand-mask{display:none}
