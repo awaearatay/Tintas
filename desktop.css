@@ -178,10 +178,9 @@ section[id],footer[id]{scroll-margin-top:58px}
 /* ---------- Produtos em destaque no PC: 4 cartões lado a lado ---------- */
 .product-showcase{padding:56px var(--gutter) 56px clamp(32px,3vw,64px);justify-content:center}
 .product-showcase-head{margin-bottom:24px}
-.product-count,.product-controls{display:none}
-.product-window{overflow:visible;border:0;border-radius:0}
-.product-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;transform:none!important;transition:none!important}
-.product-slide{display:flex;flex-direction:column;background:#f8f5fa;border:1px solid #e4ddea;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.product-window{overflow:hidden;border:0;border-radius:0;padding:8px 0 14px;margin:0 -10px}
+.product-track{display:flex}
+.product-slide{flex:0 0 calc(100% / var(--pv,3) - 20px);width:auto;margin:0 10px;display:flex;flex-direction:column;background:#f8f5fa;border:1px solid #e4ddea;border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .product-slide:hover{transform:translateY(-5px);box-shadow:0 14px 28px #2a004222}
 .product-photo{min-height:0;aspect-ratio:4 / 5;width:100%}
 .product-ferrugem{background-size:cover;background-position:center 75%}
@@ -195,7 +194,6 @@ section[id],footer[id]{scroll-margin-top:58px}
 .product-info span{font-size:13px}
 .product-info a{font-size:14px;padding:11px 18px;margin-top:auto}
 @media(max-width:1180px){
-  .product-track{grid-template-columns:repeat(2,minmax(0,1fr))}
   .product-photo{aspect-ratio:1}
 }
 /* Arte da moça acompanha a rolagem ao lado dos produtos. */
@@ -221,8 +219,6 @@ main{
 }
 .art-top{position:relative;top:auto;margin-top:0;align-self:start}
 .product-showcase{margin-top:0;padding:72px var(--gutter) 40px}
-.product-track,
-.product-track{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(12px,1.4vw,24px)}
 .product-photo{aspect-ratio:4 / 5!important}
 .product-info{padding:clamp(12px,1.2vw,20px)}
 .product-info h3{font-size:clamp(15px,1.4vw,22px)}
