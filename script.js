@@ -15,13 +15,13 @@ menuButton.addEventListener('click', () => {
 });
 
 const carousel = document.querySelector('.product-carousel');
-// O carrossel mostra um produto por vez, no celular e no PC.
+// O carrossel mostra 1 produto no celular e 2 no PC.
 const pcScreen = matchMedia('(min-width: 768px)');
 let carouselStarted = false;
 function startCarousel() {
   if (carouselStarted || !carousel) return;
   carouselStarted = true;
-  const perView = 1;
+  const perView = pcScreen.matches ? 2 : 1;
   carousel.style.setProperty('--pv', perView);
   const track = carousel.querySelector('.product-track');
   const slides = [...track.querySelectorAll('.product-slide')];
