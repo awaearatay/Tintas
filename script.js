@@ -15,14 +15,13 @@ menuButton.addEventListener('click', () => {
 });
 
 const carousel = document.querySelector('.product-carousel');
-// O carrossel anda no celular (1 produto) e no PC (2 ou 3 produtos por vez).
+// O carrossel mostra um produto por vez, no celular e no PC.
 const pcScreen = matchMedia('(min-width: 768px)');
-const wideScreen = matchMedia('(min-width: 1181px)');
 let carouselStarted = false;
 function startCarousel() {
   if (carouselStarted || !carousel) return;
   carouselStarted = true;
-  const perView = wideScreen.matches ? 3 : pcScreen.matches ? 2 : 1;
+  const perView = 1;
   carousel.style.setProperty('--pv', perView);
   const track = carousel.querySelector('.product-track');
   const slides = [...track.querySelectorAll('.product-slide')];
@@ -107,4 +106,4 @@ function startCarousel() {
   schedule();
 }
 startCarousel();
-[pcScreen, wideScreen].forEach(query => query.addEventListener('change', () => { if (carouselStarted) location.reload(); else startCarousel(); }));
+pcScreen.addEventListener('change', () => { if (carouselStarted) location.reload(); else startCarousel(); });
