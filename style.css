@@ -112,3 +112,14 @@
 .footer-credit strong{color:#ffe000}
 .footer-credit a{font-size:inherit!important;color:#fff;text-decoration:none;white-space:nowrap}
 .footer-credit a:hover{text-decoration:underline}
+
+.product-sw-metalatex{background-image:url('assets/sherwin-metalatex.jpg');background-size:cover;background-position:center}
+.product-sw-base-agua{background-image:url('assets/sherwin-base-agua.jpg');background-size:cover;background-position:center}
+.product-sw-novacor{background-image:url('assets/sherwin-novacor.jpg');background-size:cover;background-position:center}
+.product-maza-superflex{background-image:url('assets/maza-superflex.jpg');background-size:cover;background-position:center}
+
+/* Nova arte do topo já vem sem o título para trocar pela logo. */
+.art-top .art-brand-mask{display:none}
+
+/* Nova arte do destaque já traz a logo. */
+.art-kids .art-brand-mask{display:none}
