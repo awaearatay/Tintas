@@ -238,12 +238,17 @@ main{
 .spotlight .button{padding:14px 24px;font-size:clamp(13px,1vw,15px);white-space:nowrap}
 .footer-credit{grid-column:1 / -1;font-size:14px!important;margin-top:14px}
 
-/* Carrossel PC: um produto por vez, foto à esquerda e texto à direita. */
-.product-showcase-head,.product-carousel{width:100%;max-width:1000px;margin-left:auto;margin-right:auto}
-.product-window{overflow:hidden;border:1px solid #e4ddea;border-radius:22px;padding:0;margin:0}
-.product-slide{flex:0 0 100%;width:100%;margin:0;display:grid;grid-template-columns:48% 52%;border:0;border-radius:0;transition:none}
+/* Carrossel PC: dois produtos por vez (um só em telas menores), cartão baixo com foto 4:5 inteira. */
+.product-showcase{padding:44px var(--gutter) 28px}
+.product-showcase-head,.product-carousel{width:100%;max-width:1100px;margin-left:auto;margin-right:auto}
+.product-showcase-head{margin-bottom:16px}
+.product-window{overflow:hidden;border:0;border-radius:0;padding:4px 0;margin:0 -10px}
+.product-slide{flex:0 0 calc(100% / var(--pv,1) - 20px);width:auto;margin:0 10px;display:grid;grid-template-columns:46% 54%;border:1px solid #e4ddea;border-radius:18px;transition:none}
 .product-slide:hover{transform:none;box-shadow:none}
-.product-photo{aspect-ratio:auto!important;min-height:clamp(340px,32vw,460px);width:auto}
-.product-info{padding:clamp(28px,3vw,56px);gap:14px;justify-content:center}
-.product-info h3{font-size:clamp(24px,2.4vw,36px);min-height:0}
-.product-info a{align-self:flex-start;font-size:16px;padding:15px 26px;margin-top:8px;white-space:nowrap}
+.product-photo{aspect-ratio:4 / 5!important;min-height:0;width:auto}
+.product-info{padding:clamp(16px,1.8vw,28px);gap:10px;justify-content:center}
+.product-info small{font-size:11px}
+.product-info h3{font-size:clamp(18px,1.7vw,26px);min-height:0}
+.product-info a{align-self:flex-start;font-size:clamp(13px,1vw,15px);padding:12px 18px;margin-top:6px;white-space:nowrap}
+.product-controls{margin-top:14px}
+@media(max-width:999px){.product-info a{white-space:normal;text-align:center;padding:10px 14px;font-size:12px}}
