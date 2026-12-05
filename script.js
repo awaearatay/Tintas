@@ -15,26 +15,29 @@ menuButton.addEventListener('click', () => {
 });
 
 const carousel = document.querySelector('.product-carousel');
-// No PC os produtos aparecem todos lado a lado (desktop.css); o carrossel roda só no celular.
+// O carrossel anda no celular (1 produto) e no PC (2 ou 3 produtos por vez).
 const pcScreen = matchMedia('(min-width: 768px)');
+const wideScreen = matchMedia('(min-width: 1181px)');
 let carouselStarted = false;
 function startCarousel() {
-  if (carouselStarted || !carousel || pcScreen.matches) return;
+  if (carouselStarted || !carousel) return;
   carouselStarted = true;
+  const perView = wideScreen.matches ? 3 : pcScreen.matches ? 2 : 1;
+  carousel.style.setProperty('--pv', perView);
   const track = carousel.querySelector('.product-track');
   const slides = [...track.querySelectorAll('.product-slide')];
   const dots = carousel.querySelector('.product-dots');
   const count = document.querySelector('.product-count');
   const pauseButton = carousel.querySelector('.product-pause');
-  const firstClone = slides[0].cloneNode(true);
-  const lastClone = slides[slides.length - 1].cloneNode(true);
-  [firstClone, lastClone].forEach(clone => {
+  const headClones = slides.slice(0, perView).map(slide => slide.cloneNode(true));
+  const tailClones = slides.slice(-perView).map(slide => slide.cloneNode(true));
+  [...headClones, ...tailClones].forEach(clone => {
     clone.inert = true;
     clone.setAttribute('aria-hidden', 'true');
   });
-  track.prepend(lastClone);
-  track.append(firstClone);
-  let position = 1;
+  track.prepend(...tailClones);
+  track.append(...headClones);
+  let position = perView;
   let moving = false;
   let paused = false;
   let timer;
@@ -42,9 +45,9 @@ function startCarousel() {
   let touchX = null;
   function paint(animate = true) {
     track.classList.toggle('is-resetting', !animate);
-    track.style.transform = `translate3d(-${position * 100}%, 0, 0)`;
-    const selected = (position - 1 + slides.length) % slides.length;
-    slides.forEach((slide, i) => {
+    track.style.transform = `translate3d(-${position * 100 / perView}%, 0, 0)`;
+    const selected = (((position - perView) % slides.length) + slides.length) % slides.length;
+    if (perView === 1) slides.forEach((slide, i) => {
       slide.inert = i !== selected;
       slide.setAttribute('aria-hidden', String(i !== selected));
     });
@@ -54,8 +57,8 @@ function startCarousel() {
   function settle() {
     if (!moving) return;
     clearTimeout(finishTimer);
-    if (position === 0) position = slides.length;
-    if (position === slides.length + 1) position = 1;
+    if (position < perView) position += slides.length;
+    else if (position >= slides.length + perView) position -= slides.length;
     paint(false);
     void track.offsetWidth;
     moving = false;
@@ -78,7 +81,7 @@ function startCarousel() {
     const dot = document.createElement('button');
     dot.type = 'button';
     dot.setAttribute('aria-label', `Mostrar produto ${i + 1}`);
-    dot.addEventListener('click', () => { moveTo(i + 1); schedule(); });
+    dot.addEventListener('click', () => { moveTo(i + perView); schedule(); });
     dots.appendChild(dot);
   });
   carousel.querySelector('.product-prev').addEventListener('click', () => { moveTo(position - 1); schedule(); });
@@ -104,4 +107,4 @@ function startCarousel() {
   schedule();
 }
 startCarousel();
-pcScreen.addEventListener('change', () => { if (carouselStarted && pcScreen.matches) location.reload(); else startCarousel(); });
+[pcScreen, wideScreen].forEach(query => query.addEventListener('change', () => { if (carouselStarted) location.reload(); else startCarousel(); }));
