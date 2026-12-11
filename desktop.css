@@ -147,7 +147,7 @@ main{
 
 /* ---------- Rodapé ---------- */
 footer{padding:64px var(--gutter) 28px;display:grid;grid-template-columns:auto 1fr;align-items:start;column-gap:80px}
-footer .logo .brand-image{width:300px}
+footer .logo .brand-image{width:190px}
 .footer-grid{margin-top:0;gap:60px;justify-self:end}
 footer h3{font-size:14px;margin-bottom:12px;letter-spacing:.06em}
 footer p,footer a{font-size:17px}
@@ -167,7 +167,7 @@ section[id],footer[id]{scroll-margin-top:58px}
 .colors p,.about p,.hero p:not(.eyebrow){max-width:none}
 @media(max-width:1100px){
   .footer-grid{gap:32px}
-  footer .logo .brand-image{width:220px}
+  footer .logo .brand-image{width:170px}
   .logo .brand-image{width:240px}
   .spot-text{padding:48px 32px}
   .brands strong{min-width:0;padding:20px 12px;font-size:17px}
