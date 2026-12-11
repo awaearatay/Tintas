@@ -259,3 +259,7 @@ main{
 .social-float a{width:52px;height:52px}
 .social-foot a{width:46px;height:46px}
 .play-badge{width:76px;height:76px;font-size:30px}
+
+/* Logo empilhada no cabeçalho (PC) */
+.header{height:132px}
+.header .logo .brand-image{width:132px}

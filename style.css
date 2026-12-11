@@ -141,3 +141,7 @@ footer .logo .brand-image{width:170px}
 .play-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#ffe000d9;color:#37005b;display:flex;align-items:center;justify-content:center;font-size:22px;padding-left:4px;box-shadow:0 4px 14px #0000005c;transition:transform .2s}
 .team-frame:hover .play-badge{transform:translate(-50%,-50%) scale(1.12)}
 @media(max-width:767px){.header .social-top{gap:5px;margin-right:6px}.header .social-top a{width:28px;height:28px}.social-float{right:6px}.social-float a{width:40px;height:40px}}
+
+/* Logo empilhada no cabeçalho */
+.header{height:104px}
+.header .logo .brand-image{width:104px}
