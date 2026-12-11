@@ -161,8 +161,8 @@ footer p,footer a{font-size:17px}
 section[id],footer[id]{scroll-margin-top:58px}
 
 /* Tela a tela: tudo ocupa a largura total do monitor. */
-.liquid-logo{width:100%}
-#logo-tinta-liquida{padding:0}
+.liquid-logo{width:min(560px,100%);margin:0 auto}
+#logo-tinta-liquida{padding:24px 0}
 .brands>div{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
 .colors p,.about p,.hero p:not(.eyebrow){max-width:none}
 @media(max-width:1100px){
