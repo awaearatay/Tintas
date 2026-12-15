@@ -146,9 +146,17 @@ footer .logo .brand-image{width:170px}
 .header{height:104px}
 .header .logo .brand-image{width:104px}
 
-/* Carrossel de marcas: cartões de vidro com contorno colorido em movimento */
-.brands .brand-marquee{padding:18px 0;border-radius:18px;background:radial-gradient(circle at 8% 40%,#ffdc0099,transparent 24%),radial-gradient(circle at 30% 70%,#ed145b66,transparent 24%),radial-gradient(circle at 52% 30%,#165dd455,transparent 24%),radial-gradient(circle at 74% 65%,#00bbc377,transparent 24%),radial-gradient(circle at 94% 35%,#9d31ae66,transparent 24%)}
-.brands .brand-track strong{position:relative;background:linear-gradient(135deg,#ffffffb3,#ffffff40 55%,#ffffff80);-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);box-shadow:inset 0 1px 0 #fff,inset 0 -8px 16px #ffffff55,0 8px 18px #37005b26}
-.brands .brand-track strong::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;background:linear-gradient(90deg,#ffdc00,#ff8300,#ed145b,#9d31ae,#165dd4,#00bbc3,#4dbb32,#ffdc00) 0 0/200% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:contorno 3s linear infinite;pointer-events:none}
+/* Carrossel de marcas: cartões de vidro neutro; no contorno, as cores de cada marca em movimento */
+.brands .brand-marquee{padding:18px 0}
+.brands .brand-track strong{position:relative;background:linear-gradient(135deg,#fff 0,#f1f2f6 42%,#e4e6ee 55%,#f7f8fb 56%,#fff 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -8px 14px #ffffffb3,0 8px 18px #1b1b2f26}
+.brands .brand-track strong::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:4px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c1)) 0 0/200% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:contorno 2.5s linear infinite;pointer-events:none}
+.brand-track li:nth-child(1){--c1:#d0111b;--c2:#bfc6d4;--c3:#f5b400}/* MAZA */
+.brand-track li:nth-child(2){--c1:#d7141a;--c2:#f26b00;--c3:#ffc400}/* SUVINIL */
+.brand-track li:nth-child(3){--c1:#0067b1;--c2:#bfc6d4;--c3:#e4002b}/* SHERWIN-WILLIAMS */
+.brand-track li:nth-child(4){--c1:#007a4d;--c2:#ffd200;--c3:#e30613}/* LUKSCOLOR */
+.brand-track li:nth-child(5){--c1:#163a8c;--c2:#ffd400;--c3:#1e63c9}/* TECRYL */
+.brand-track li:nth-child(6){--c1:#06104f;--c2:#bfc6d4;--c3:#2b46a8}/* ATLAS */
+.brand-track li:nth-child(7){--c1:#e3151a;--c2:#bfc6d4;--c3:#a30d11}/* MOCOCA */
+.brand-track li:nth-child(8){--c1:#cf142b;--c2:#ff5a5f;--c3:#1a1a1a}/* AXALTA */
 @keyframes contorno{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.brands .brand-track strong::before{animation:none}}
