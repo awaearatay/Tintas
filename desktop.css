@@ -136,7 +136,7 @@ main{
 /* ---------- Marcas ---------- */
 .brands>div{gap:24px;margin:44px auto}
 .brands strong{font-size:22px;padding:26px 44px;border-radius:12px;min-width:220px;letter-spacing:.04em}
-.brands p{font-size:16px}
+.brands p{font-size:40px}
 
 /* ---------- Conte com a Top Cores ---------- */
 .about{grid-template-columns:1fr 1fr;gap:80px}
