@@ -145,3 +145,10 @@ footer .logo .brand-image{width:170px}
 /* Logo empilhada no cabeçalho */
 .header{height:104px}
 .header .logo .brand-image{width:104px}
+
+/* Carrossel de marcas: cartões de vidro com contorno colorido em movimento */
+.brands .brand-marquee{padding:18px 0;border-radius:18px;background:radial-gradient(circle at 8% 40%,#ffdc0099,transparent 24%),radial-gradient(circle at 30% 70%,#ed145b66,transparent 24%),radial-gradient(circle at 52% 30%,#165dd455,transparent 24%),radial-gradient(circle at 74% 65%,#00bbc377,transparent 24%),radial-gradient(circle at 94% 35%,#9d31ae66,transparent 24%)}
+.brands .brand-track strong{position:relative;background:linear-gradient(135deg,#ffffffb3,#ffffff40 55%,#ffffff80);-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);box-shadow:inset 0 1px 0 #fff,inset 0 -8px 16px #ffffff55,0 8px 18px #37005b26}
+.brands .brand-track strong::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;background:linear-gradient(90deg,#ffdc00,#ff8300,#ed145b,#9d31ae,#165dd4,#00bbc3,#4dbb32,#ffdc00) 0 0/200% 100%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:contorno 3s linear infinite;pointer-events:none}
+@keyframes contorno{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.brands .brand-track strong::before{animation:none}}
