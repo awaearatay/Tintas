@@ -134,7 +134,7 @@ main{
 .paint-brush{border-width:18px;font-size:64px}
 
 /* ---------- Marcas ---------- */
-.brands>div{gap:24px;margin:44px auto}
+.brand-marquee{margin:44px 0}.brand-track ul{gap:24px;padding-right:24px}.brands h3{font-size:22px;margin-bottom:22px}.brand-items{gap:14px;max-width:1100px;margin:0 auto 44px}.brand-items li{font-size:17px;padding:11px 22px}
 .brands strong{font-size:22px;padding:26px 44px;border-radius:12px;min-width:220px;letter-spacing:.04em}
 .brands p{font-size:40px}
 
@@ -163,7 +163,6 @@ section[id],footer[id]{scroll-margin-top:58px}
 /* Tela a tela: tudo ocupa a largura total do monitor. */
 .liquid-logo{width:min(560px,100%);margin:0 auto}
 #logo-tinta-liquida{padding:24px 0}
-.brands>div{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
 .colors p,.about p,.hero p:not(.eyebrow){max-width:none}
 @media(max-width:1100px){
   .footer-grid{gap:32px}
